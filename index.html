@@ -3093,11 +3093,15 @@ const BTC_REGIONS = [["Egypt",31.0,26.4],["Arabia",44.8,24.0],["Mesopotamia",44.
         s+=`<text x="${((cb.x1+cb.x2)/2).toFixed(0)}" y="${(fy+5).toFixed(0)}" fill="#ffd166" font-size="13" font-weight="600" text-anchor="middle" style="paint-order:stroke" stroke="#0d1b2a" stroke-width="3">${esc9(ctext)}</text>`;
       }
     }
-    if(showG)regionPts.forEach((rp,ri)=>{
-      const rb=regionBoxes[ri], pad=4;
-      s+=`<rect class="gm-region-plate" x="${(rb.x1-pad).toFixed(1)}" y="${(rb.y1-pad).toFixed(1)}" width="${(rb.x2-rb.x1+pad*2).toFixed(1)}" height="${(rb.y2-rb.y1+pad*2).toFixed(1)}" fill="#0d1b2a"/>`;
-      s+=`<text x="${rp[0].toFixed(0)}" y="${rp[1].toFixed(0)}" fill="#7fa8cf" font-size="17" font-style="italic" letter-spacing="3" text-anchor="middle" opacity="0.85" style="paint-order:stroke" stroke="#0d1b2a" stroke-width="3">${esc9(rp[2])}</text>`;
-    });
+    if(showG){
+      regionPts.forEach((rp,ri)=>{
+        const rb=regionBoxes[ri], pad=4;
+        s+=`<rect class="gm-region-plate" x="${(rb.x1-pad).toFixed(1)}" y="${(rb.y1-pad).toFixed(1)}" width="${(rb.x2-rb.x1+pad*2).toFixed(1)}" height="${(rb.y2-rb.y1+pad*2).toFixed(1)}" fill="#0d1b2a"/>`;
+      });
+      for(const rp of regionPts){
+        s+=`<text x="${rp[0].toFixed(0)}" y="${rp[1].toFixed(0)}" fill="#7fa8cf" font-size="17" font-style="italic" letter-spacing="3" text-anchor="middle" opacity="0.85" style="paint-order:stroke" stroke="#0d1b2a" stroke-width="3">${esc9(rp[2])}</text>`;
+      }
+    }
     s+='</svg>';
     box.innerHTML=s;
     for(const g of box.querySelectorAll('.gm-place'))g.addEventListener('click',()=>{ if(justPanned)return; showDetail(g.getAttribute('data-id')); });
