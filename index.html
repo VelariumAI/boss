@@ -3030,6 +3030,13 @@ const BTC_REGIONS = [["Egypt",31.0,26.4],["Arabia",44.8,24.0],["Mesopotamia",44.
       regionBoxes.push({x1:cx-w/2,y1:cy-17,x2:cx+w/2,y2:cy+7});
       regionPts.push([cx,cy,r[0]]);
     }
+    let gmDots=null, gmOut=null, gmIn=null, gmSpot=null;
+    if(showP){
+      gmDots=places.map(p=>({p,x:X(p.fields.coords[0]),y:Y(p.fields.coords[1])}));
+      const inWin=d=>d.p.fields.coords[0]>=33.0&&d.p.fields.coords[0]<=37.6&&d.p.fields.coords[1]>=28.8&&d.p.fields.coords[1]<=34.2;
+      gmOut=gmDots.filter(d=>!inWin(d)); gmIn=gmDots.filter(inWin);
+      gmSpot=placeLabels(gmOut,W,H,[...regionBoxes,...gmIn.map(d=>({x1:d.x-5,y1:d.y-5,x2:d.x+5,y2:d.y+5}))]);
+    }
     let s=`<svg viewBox="${view.x.toFixed(1)} ${view.y.toFixed(1)} ${view.w.toFixed(1)} ${view.h.toFixed(1)}" style="width:100%;height:auto;background:#0d1b2a;border-radius:8px">`;
     if(showB)s+=bordersSvg(X,Y,0.7);
     const countryBoxes=[];
@@ -3039,6 +3046,7 @@ const BTC_REGIONS = [["Egypt",31.0,26.4],["Arabia",44.8,24.0],["Mesopotamia",44.
         const px=X(cx), py=Y(cy), pw=c.name.length*6.3;
         const cb={x1:px-pw/2,y1:py-10,x2:px+pw/2,y2:py+3};
         if(regionBoxes.some(rb=>cb.x1<rb.x2+2&&cb.x2>rb.x1-2&&cb.y1<rb.y2+2&&cb.y2>rb.y1-2))continue;
+        if(gmSpot&&gmSpot.some(sp=>cb.x1<sp.b.x2+2&&cb.x2>sp.b.x1-2&&cb.y1<sp.b.y2+2&&cb.y2>sp.b.y1-2))continue;
         countryBoxes.push(cb);
         s+=`<text x="${px.toFixed(0)}" y="${py.toFixed(0)}" fill="#5b7ba5" font-size="11" text-anchor="middle">${esc9(c.name)}</text>`;
       }
@@ -3048,10 +3056,7 @@ const BTC_REGIONS = [["Egypt",31.0,26.4],["Arabia",44.8,24.0],["Mesopotamia",44.
       if(a&&b&&a.fields.coords&&b.fields.coords)s+=`<line x1="${X(a.fields.coords[0])}" y1="${Y(a.fields.coords[1])}" x2="${X(b.fields.coords[0])}" y2="${Y(b.fields.coords[1])}" stroke="#e0a458" stroke-width="1.4" stroke-dasharray="5 3"/>`;
     }
     if(showP){
-      const dots=places.map(p=>({p,x:X(p.fields.coords[0]),y:Y(p.fields.coords[1])}));
-      const inWin=d=>d.p.fields.coords[0]>=33.0&&d.p.fields.coords[0]<=37.6&&d.p.fields.coords[1]>=28.8&&d.p.fields.coords[1]<=34.2;
-      const outDots=dots.filter(d=>!inWin(d)), inDots=dots.filter(inWin);
-      const spot=placeLabels(outDots,W,H,[...regionBoxes,...inDots.map(d=>({x1:d.x-5,y1:d.y-5,x2:d.x+5,y2:d.y+5}))]);
+      const dots=gmDots, outDots=gmOut, inDots=gmIn, spot=gmSpot;
       s+=placesSvg(outDots,spot,'gm-place');
       s+=dotsOnlySvg(inDots,'gm-place');
       if(inDots.length){
@@ -3088,9 +3093,11 @@ const BTC_REGIONS = [["Egypt",31.0,26.4],["Arabia",44.8,24.0],["Mesopotamia",44.
         s+=`<text x="${((cb.x1+cb.x2)/2).toFixed(0)}" y="${(fy+5).toFixed(0)}" fill="#ffd166" font-size="13" font-weight="600" text-anchor="middle" style="paint-order:stroke" stroke="#0d1b2a" stroke-width="3">${esc9(ctext)}</text>`;
       }
     }
-    if(showG)for(const rp of regionPts){
+    if(showG)regionPts.forEach((rp,ri)=>{
+      const rb=regionBoxes[ri], pad=4;
+      s+=`<rect class="gm-region-plate" x="${(rb.x1-pad).toFixed(1)}" y="${(rb.y1-pad).toFixed(1)}" width="${(rb.x2-rb.x1+pad*2).toFixed(1)}" height="${(rb.y2-rb.y1+pad*2).toFixed(1)}" fill="#0d1b2a"/>`;
       s+=`<text x="${rp[0].toFixed(0)}" y="${rp[1].toFixed(0)}" fill="#7fa8cf" font-size="17" font-style="italic" letter-spacing="3" text-anchor="middle" opacity="0.85" style="paint-order:stroke" stroke="#0d1b2a" stroke-width="3">${esc9(rp[2])}</text>`;
-    }
+    });
     s+='</svg>';
     box.innerHTML=s;
     for(const g of box.querySelectorAll('.gm-place'))g.addEventListener('click',()=>{ if(justPanned)return; showDetail(g.getAttribute('data-id')); });
