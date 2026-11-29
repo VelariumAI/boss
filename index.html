@@ -70,7 +70,7 @@ button,.btn,.linkbtn,select,input{min-height:38px}
 <div class="card pad"><div class="toolbar"><input class="field" id="entity-search" placeholder="Search entities by name or ID..." style="flex:1"><select class="field" id="entity-type"><option value="all">All types</option></select><select class="field" id="entity-quality"><option value="all">All quality grades</option><option value="full">Full</option><option value="catalog">Catalog</option><option value="template">Template</option></select><span class="pill" id="entity-count"></span></div><div id="entity-list" class="list" style="margin-top:10px"></div></div>
 </section>
 
-<section id="view-geomap" class="view"><div class="hero"><h2>Geo Map: Modern World, Biblical Names</h2><p>Modern geography (Natural Earth borders) as the base layer, with the corpus place entities plotted over it. Biblical name first, modern name with it. Layers toggle independently. Zoom buttons and dragging work on the main map, and an enlarged panel for the Levant sits directly below it. Below the map: the Adams Synchronological Chart (1871, Third Edition line to 1878/1881), public domain, shown on the traditional Ussher dating axis.</p>
+<section id="view-geomap" class="view"><div class="hero"><h2>Geo Map: Modern World, Biblical Names</h2><p>Modern geography (Natural Earth borders) as the base layer, with the corpus place entities plotted over it. Biblical name first, modern name with it. Layers toggle independently. Zoom buttons and dragging work on the main map, and an enlarged panel for the Levant sits directly below it. On the main map the Levant places appear as dots under a single callout, because at that scale they occupy only a few dozen pixels and individual labels cannot be matched to their dots; their labels live in the enlarged panel. Below the map: the Adams Synchronological Chart (1871, Third Edition line to 1878/1881), public domain, shown on the traditional Ussher dating axis.</p>
 <div class="toolbar"><label class="pill"><input type="checkbox" id="gm-borders" checked> Modern borders</label><label class="pill"><input type="checkbox" id="gm-modern" checked> Modern country names</label><label class="pill"><input type="checkbox" id="gm-places" checked> Biblical places</label><label class="pill"><input type="checkbox" id="gm-routes" checked> Journey routes</label><label class="pill"><input type="checkbox" id="gm-regions" checked> Region labels</label></div><p class="small muted">Region labels are orientation aids placed at approximate centers of the historical regions, not boundaries.</p></div>
 <div class="card pad"><div class="toolbar" style="margin-bottom:8px"><button class="btn" id="gm-zoom-in" type="button">Zoom in +</button><button class="btn" id="gm-zoom-out" type="button">Zoom out -</button><button class="btn" id="gm-zoom-reset" type="button">Reset view</button><span class="small muted">You can also drag the map to pan when zoomed in.</span></div><div id="geomap-box"></div><div id="geomap-detail" class="small" style="margin-top:8px"></div></div>
 <div class="card pad" style="margin-top:12px"><h3>The Levant, enlarged</h3><p class="small muted">The same borders, places, and routes at a larger scale, for the region where the places cluster most closely (longitude 33.0 to 37.6, latitude 28.8 to 34.2). Every place in that window is plotted with its own label, placed with room to spare at this scale. Click a place here for the same details as on the main map.</p><div id="geomap-inset"></div></div>
@@ -2915,13 +2915,17 @@ const BTC_REGIONS = [["Egypt",31.0,26.4],["Arabia",44.8,24.0],["Mesopotamia",44.
     }
     return s;
   }
-  function placeLabels(dots,Wd,Ht,obstacles){
+  function placeLabels(dots,Wd,Ht,obstacles,pref){
     // Collision placement shared by the main map and the Levant inset.
     // Width estimates are deliberately generous (9.0 px per name character,
     // 7.0 per modern-name character, above typical rendered widths at these
     // font sizes) so a placement that clears here clears on screen too.
     // obstacles are pre-seeded boxes (region labels on the main map) that
-    // count as already placed.
+    // count as already placed. pref optionally maps a place id to a
+    // preferred label side (-1 left, +1 right); preferred-side candidates
+    // are tried first, then all candidates, so a close pair of places
+    // (Caesarea Maritima and Megiddo in the inset) keeps its labels on
+    // opposite sides and the pairing stays unambiguous.
     const near=dots.map((d,i)=>dots.reduce((n,o,j)=>n+(j!==i&&Math.abs(o.x-d.x)<46&&Math.abs(o.y-d.y)<34?1:0),0));
     const order=dots.map((d,i)=>i).sort((a,b)=>near[b]-near[a]);
     const estW=p=>Math.max(String(p.name).length*9.0,String(p.fields.modern||'').length*7.0)+10;
@@ -2933,8 +2937,10 @@ const BTC_REGIONS = [["Egypt",31.0,26.4],["Arabia",44.8,24.0],["Mesopotamia",44.
     const spot=new Array(dots.length);
     for(const i of order){
       const d=dots[i], w=estW(d.p);
+      const prefSide=pref?pref[d.p.id]:0;
+      const candList=prefSide?cands.filter(c=>c[1]===prefSide).concat(cands):cands;
       let best=null;
-      for(const c of cands){
+      for(const c of candList){
         const side=c[1], dx=c[2], dy=c[3], cy=d.y+dy, ax=side>0?d.x+dx:d.x-dx;
         const b=side>0?{x1:ax,y1:cy-14,x2:ax+w,y2:cy+15}:{x1:ax-w,y1:cy-14,x2:ax,y2:cy+15};
         if(b.x1<2||b.x2>Wd-2||b.y1<2||b.y2>Ht-2)continue;
@@ -2957,6 +2963,17 @@ const BTC_REGIONS = [["Egypt",31.0,26.4],["Arabia",44.8,24.0],["Mesopotamia",44.
     });
     return s;
   }
+  function dotsOnlySvg(dots,cls){
+    // Main map only, for the places inside the Levant inset window: at
+    // full-map scale those dots occupy roughly 24 by 32 px, so individual
+    // labels there cannot be matched to their dots. They render as plain
+    // clickable dots (same class and data-id, so the detail panel works
+    // exactly as for labeled places) and a single callout names the
+    // cluster; the enlarged inset below carries their labels.
+    let s='';
+    for(const d of dots)s+=`<g class="${cls}" data-id="${esc9(d.p.id)}" style="cursor:pointer"><circle cx="${d.x}" cy="${d.y}" r="4.5" fill="#ffd166" stroke="#111" stroke-width="1"/></g>`;
+    return s;
+  }
   function showDetail(id){
     const p=byId.get(id);
     const d=document.getElementById('geomap-detail');
@@ -2967,11 +2984,24 @@ const BTC_REGIONS = [["Egypt",31.0,26.4],["Arabia",44.8,24.0],["Mesopotamia",44.
     const ILON0=33.0, ILON1=37.6, ILAT0=28.8, ILAT1=34.2;
     const IW=1000, IH=Math.round(1000*(ILAT1-ILAT0)/(ILON1-ILON0));
     const IX=lon=>(lon-ILON0)/(ILON1-ILON0)*IW, IY=lat=>(ILAT1-lat)/(ILAT1-ILAT0)*IH;
+    // Place dots and label boxes are computed first: country names are
+    // drawn beneath the places and yield entirely where one would sit
+    // under a place label or dot (the West Bank label sat in the middle
+    // of the cluster). Caesarea Maritima and Megiddo get preferred label
+    // sides (west and east) so the close pair stays unambiguous.
+    const idots=showP?places.filter(p=>p.fields.coords[0]>=ILON0&&p.fields.coords[0]<=ILON1&&p.fields.coords[1]>=ILAT0&&p.fields.coords[1]<=ILAT1).map(p=>({p,x:IX(p.fields.coords[0]),y:IY(p.fields.coords[1])})):[];
+    const ispot=showP?placeLabels(idots,IW,IH,[],{'place:caesarea':-1,'place:megiddo':1}):[];
     let s=`<svg viewBox="0 0 ${IW} ${IH}" style="width:100%;height:auto;background:#0d1b2a;border-radius:8px">`;
     if(showB)s+=bordersSvg(IX,IY,1.1);
     if(showM)for(const c of BTC_GEO.countries){
       const ring=c.polys[0][0]; let cx=0,cy=0; for(const p of ring){cx+=p[0];cy+=p[1];} cx/=ring.length; cy/=ring.length;
-      if(cx>=ILON0&&cx<=ILON1&&cy>=ILAT0&&cy<=ILAT1)s+=`<text x="${IX(cx).toFixed(0)}" y="${IY(cy).toFixed(0)}" fill="#5b7ba5" font-size="15" text-anchor="middle">${esc9(c.name)}</text>`;
+      if(cx>=ILON0&&cx<=ILON1&&cy>=ILAT0&&cy<=ILAT1){
+        const px=IX(cx), py=IY(cy), pw=c.name.length*8.6;
+        const cb={x1:px-pw/2,y1:py-13,x2:px+pw/2,y2:py+4};
+        const underLabel=ispot.some(sp=>cb.x1<sp.b.x2+2&&cb.x2>sp.b.x1-2&&cb.y1<sp.b.y2+2&&cb.y2>sp.b.y1-2);
+        const underDot=idots.some(d=>d.x>cb.x1-5&&d.x<cb.x2+5&&d.y>cb.y1-5&&d.y<cb.y2+5);
+        if(!underLabel&&!underDot)s+=`<text x="${px.toFixed(0)}" y="${py.toFixed(0)}" fill="#5b7ba5" font-size="15" text-anchor="middle">${esc9(c.name)}</text>`;
+      }
     }
     if(showR)for(const l of BTC_CORE.links.filter(l=>l.kind==='routeNext')){
       const a=byId.get(l.from), b=byId.get(l.to);
@@ -2980,10 +3010,7 @@ const BTC_REGIONS = [["Egypt",31.0,26.4],["Arabia",44.8,24.0],["Mesopotamia",44.
         if(Math.max(...xs)>=ILON0&&Math.min(...xs)<=ILON1&&Math.max(...ys)>=ILAT0&&Math.min(...ys)<=ILAT1)s+=`<line x1="${IX(xs[0])}" y1="${IY(ys[0])}" x2="${IX(xs[1])}" y2="${IY(ys[1])}" stroke="#e0a458" stroke-width="2" stroke-dasharray="7 4"/>`;
       }
     }
-    if(showP){
-      const idots=places.filter(p=>p.fields.coords[0]>=ILON0&&p.fields.coords[0]<=ILON1&&p.fields.coords[1]>=ILAT0&&p.fields.coords[1]<=ILAT1).map(p=>({p,x:IX(p.fields.coords[0]),y:IY(p.fields.coords[1])}));
-      s+=placesSvg(idots,placeLabels(idots,IW,IH,[]),'gm-place-inset');
-    }
+    if(showP)s+=placesSvg(idots,ispot,'gm-place-inset');
     s+='</svg>';
     ib.innerHTML=s;
     for(const g of ib.querySelectorAll('.gm-place-inset'))g.addEventListener('click',()=>showDetail(g.getAttribute('data-id')));
@@ -2992,25 +3019,77 @@ const BTC_REGIONS = [["Egypt",31.0,26.4],["Arabia",44.8,24.0],["Mesopotamia",44.
     const showB=document.getElementById('gm-borders')?.checked, showM=document.getElementById('gm-modern')?.checked,
           showP=document.getElementById('gm-places')?.checked, showR=document.getElementById('gm-routes')?.checked,
           showG=document.getElementById('gm-regions')?.checked;
+    // Region boxes are computed before everything else: they stay in the
+    // place-label collision set, country names yield to them, and the
+    // region texts themselves are drawn LAST (topmost layer) with the
+    // same dark halo the place labels use, so routes and dots pass
+    // visibly underneath the halo instead of through the letters.
+    const regionBoxes=[], regionPts=[];
+    if(showG)for(const r of BTC_REGIONS){
+      const cx=X(r[1]), cy=Y(r[2]), w=r[0].length*17.5+14;
+      regionBoxes.push({x1:cx-w/2,y1:cy-17,x2:cx+w/2,y2:cy+7});
+      regionPts.push([cx,cy,r[0]]);
+    }
     let s=`<svg viewBox="${view.x.toFixed(1)} ${view.y.toFixed(1)} ${view.w.toFixed(1)} ${view.h.toFixed(1)}" style="width:100%;height:auto;background:#0d1b2a;border-radius:8px">`;
     if(showB)s+=bordersSvg(X,Y,0.7);
+    const countryBoxes=[];
     if(showM)for(const c of BTC_GEO.countries){
       const ring=c.polys[0][0]; let cx=0,cy=0; for(const p of ring){cx+=p[0];cy+=p[1];} cx/=ring.length; cy/=ring.length;
-      if(cx>=LON0&&cx<=LON1&&cy>=LAT0&&cy<=LAT1)s+=`<text x="${X(cx).toFixed(0)}" y="${Y(cy).toFixed(0)}" fill="#5b7ba5" font-size="11" text-anchor="middle">${esc9(c.name)}</text>`;
+      if(cx>=LON0&&cx<=LON1&&cy>=LAT0&&cy<=LAT1){
+        const px=X(cx), py=Y(cy), pw=c.name.length*6.3;
+        const cb={x1:px-pw/2,y1:py-10,x2:px+pw/2,y2:py+3};
+        if(regionBoxes.some(rb=>cb.x1<rb.x2+2&&cb.x2>rb.x1-2&&cb.y1<rb.y2+2&&cb.y2>rb.y1-2))continue;
+        countryBoxes.push(cb);
+        s+=`<text x="${px.toFixed(0)}" y="${py.toFixed(0)}" fill="#5b7ba5" font-size="11" text-anchor="middle">${esc9(c.name)}</text>`;
+      }
     }
     if(showR)for(const l of BTC_CORE.links.filter(l=>l.kind==='routeNext')){
       const a=byId.get(l.from),b=byId.get(l.to);
       if(a&&b&&a.fields.coords&&b.fields.coords)s+=`<line x1="${X(a.fields.coords[0])}" y1="${Y(a.fields.coords[1])}" x2="${X(b.fields.coords[0])}" y2="${Y(b.fields.coords[1])}" stroke="#e0a458" stroke-width="1.4" stroke-dasharray="5 3"/>`;
     }
-    const regionBoxes=[];
-    if(showG)for(const r of BTC_REGIONS){
-      const cx=X(r[1]), cy=Y(r[2]), w=r[0].length*17.5+14;
-      regionBoxes.push({x1:cx-w/2,y1:cy-17,x2:cx+w/2,y2:cy+7});
-      s+=`<text x="${cx.toFixed(0)}" y="${cy.toFixed(0)}" fill="#7fa8cf" font-size="17" font-style="italic" letter-spacing="3" text-anchor="middle" opacity="0.85">${esc9(r[0])}</text>`;
-    }
     if(showP){
       const dots=places.map(p=>({p,x:X(p.fields.coords[0]),y:Y(p.fields.coords[1])}));
-      s+=placesSvg(dots,placeLabels(dots,W,H,regionBoxes),'gm-place');
+      const inWin=d=>d.p.fields.coords[0]>=33.0&&d.p.fields.coords[0]<=37.6&&d.p.fields.coords[1]>=28.8&&d.p.fields.coords[1]<=34.2;
+      const outDots=dots.filter(d=>!inWin(d)), inDots=dots.filter(inWin);
+      const spot=placeLabels(outDots,W,H,[...regionBoxes,...inDots.map(d=>({x1:d.x-5,y1:d.y-5,x2:d.x+5,y2:d.y+5}))]);
+      s+=placesSvg(outDots,spot,'gm-place');
+      s+=dotsOnlySvg(inDots,'gm-place');
+      if(inDots.length){
+        // One callout for the whole Levant cluster, placed by the same
+        // collision discipline as the labels: its box must clear the
+        // region boxes, the country boxes, every placed label box, and
+        // every dot. A thin leader line joins it to the cluster edge.
+        const cbb={x1:Math.min(...inDots.map(d=>d.x)),y1:Math.min(...inDots.map(d=>d.y)),x2:Math.max(...inDots.map(d=>d.x)),y2:Math.max(...inDots.map(d=>d.y))};
+        const ctext=`The Levant: ${inDots.length} places, enlarged below`;
+        const cw=ctext.length*7.4+14, chh=20, ccx=(cbb.x1+cbb.x2)/2, ccy=(cbb.y1+cbb.y2)/2;
+        const hardObs=[...regionBoxes,...spot.map(sp=>sp.b)];
+        const blocked=(b,obs)=>obs.some(r=>b.x1<r.x2+3&&b.x2>r.x1-3&&b.y1<r.y2+3&&b.y2>r.y1-3)||dots.some(d=>d.x>b.x1-4&&d.x<b.x2+4&&d.y>b.y1-4&&d.y<b.y2+4);
+        const offs=[];
+        for(const dx of [-380,-340,-300,-260,-220,-180,-140,140,180,220,260,300,340,380])for(const dy of [-150,-120,-95,-70,-50,-30,-15,0,15,30,50,70,95,120,150])offs.push([Math.abs(dx)+Math.abs(dy)*1.4,dx,dy]);
+        offs.sort((a,b)=>a[0]-b[0]);
+        // First pass: clear of everything, country names included. Second
+        // pass: country names are soft obstacles (the callout halo keeps
+        // it readable over a dim country name); region boxes, placed
+        // labels, and dots stay hard in both passes.
+        let cb=null;
+        for(const obs of [[...hardObs,...countryBoxes],hardObs]){
+          for(const o of offs){
+            const b={x1:ccx+o[1]-cw/2,y1:ccy+o[2]-chh/2,x2:ccx+o[1]+cw/2,y2:ccy+o[2]+chh/2};
+            if(b.x1<3||b.x2>W-3||b.y1<3||b.y2>H-3)continue;
+            if(!blocked(b,obs)){cb=b;break;}
+          }
+          if(cb)break;
+        }
+        if(!cb)cb={x1:Math.max(3,ccx-360-cw/2),y1:ccy-chh/2,x2:Math.max(3,ccx-360-cw/2)+cw,y2:ccy+chh/2};
+        try{window.BTC_GEO_CALLOUT=cb;}catch(e){}
+        const tx=Math.min(Math.max((cb.x1+cb.x2)/2,cbb.x1),cbb.x2), ty=Math.min(Math.max((cb.y1+cb.y2)/2,cbb.y1),cbb.y2);
+        const fx=(cb.x1+cb.x2)/2<tx?cb.x2:cb.x1, fy=Math.min(Math.max(ty,cb.y1+3),cb.y2-3);
+        s+=`<line x1="${fx.toFixed(0)}" y1="${fy.toFixed(0)}" x2="${tx.toFixed(0)}" y2="${ty.toFixed(0)}" stroke="#ffd166" stroke-width="1" opacity="0.7"/>`;
+        s+=`<text x="${((cb.x1+cb.x2)/2).toFixed(0)}" y="${(fy+5).toFixed(0)}" fill="#ffd166" font-size="13" font-weight="600" text-anchor="middle" style="paint-order:stroke" stroke="#0d1b2a" stroke-width="3">${esc9(ctext)}</text>`;
+      }
+    }
+    if(showG)for(const rp of regionPts){
+      s+=`<text x="${rp[0].toFixed(0)}" y="${rp[1].toFixed(0)}" fill="#7fa8cf" font-size="17" font-style="italic" letter-spacing="3" text-anchor="middle" opacity="0.85" style="paint-order:stroke" stroke="#0d1b2a" stroke-width="3">${esc9(rp[2])}</text>`;
     }
     s+='</svg>';
     box.innerHTML=s;
