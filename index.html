@@ -123,7 +123,9 @@ button,.btn,.linkbtn,select,input{min-height:38px}
 <script>
 // Stale deep-link guard (micro-fix, 2026-11-30): rewrite a retired
 // tab id in the opening hash before the app script below can consume
-// or overwrite it. See build_v9.py for the full story.
+// or overwrite it, and record the tab the page was opened with so the
+// bootstrap can finish the initial routing once every view exists.
+// See build_v9.py for the full story.
 window.__BTC_FIX_HASH = function (h) {
   try {
     h = String(h || '');
@@ -136,7 +138,11 @@ window.__BTC_FIX_HASH = function (h) {
   } catch (e) { return null; }
 };
 try {
-  var __staleFixed = window.__BTC_FIX_HASH(window.location && window.location.hash);
+  var __h0 = String((window.location && window.location.hash) || '');
+  var __t0 = null;
+  try { __t0 = new URLSearchParams(__h0.replace(/^#/, '')).get('tab'); } catch (e) {}
+  window.__BTC_INITIAL_TAB = (__t0 === 'geomap' || __t0 === 'atlas') ? 'map' : (__t0 || null);
+  var __staleFixed = window.__BTC_FIX_HASH(__h0);
   if (__staleFixed) history.replaceState(null, '', __staleFixed);
 } catch (e) {}
 </script>
@@ -3035,6 +3041,31 @@ render();setOnlineMode(false);syncHistory(true);requestAnimationFrame(()=>{const
       sc.textContent = APP[i];
       document.body.appendChild(sc);
     }
+    // Initial-load routing (fix, 2026-11-30): the baseline boot sets
+    // state.tab from the hash, renders every view's contents, and
+    // highlights the matching nav button, but it never calls go(),
+    // and go() is the only place the .view sections' active classes
+    // (the app's visibility mechanism: .view{display:none},
+    // .view.active{display:block}) are toggled. The one statically
+    // active section is the Guided Read, so a page opened from any
+    // deep link showed the Read view under the correct nav highlight
+    // until a tab was clicked (live-verified at commit fcf1cdf for
+    // the retired geomap/atlas ids; the mechanism is general to
+    // every hash-named tab). Now that every app script is in and
+    // every view exists, re-apply the route exactly the way the
+    // app's own popstate handler does. The guard script recorded the
+    // tab the page was opened with (__BTC_INITIAL_TAB), because the
+    // baseline boot rewrites the hash from state on every load, so
+    // the opening tab cannot be recovered from the hash here; a
+    // plain load names no tab and keeps today's behavior exactly.
+    // The state.tab equality check limits the re-apply to tabs the
+    // baseline's applyRoute actually honoured.
+    try {
+      var __itab = window.__BTC_INITIAL_TAB;
+      if (__itab && typeof window.go === 'function' && typeof state !== 'undefined' && state.tab === __itab) {
+        window.go(state.tab, (typeof UX_TARGETS !== 'undefined' ? UX_TARGETS[state.tab] : undefined), { skipHistory: true, behavior: 'auto' });
+      }
+    } catch (e) { if (window.console) console.error(e); }
     return true;
   }).catch(function(err){
     if (window.console) console.error(err);
