@@ -109,6 +109,30 @@ button,.btn,.linkbtn,select,input{min-height:38px}
 @media (max-width:900px){.read-wrap.cmp-open .read-grid{grid-template-columns:1fr}}
 .ties-sec p{margin:6px 0}
 </style>
+
+<style>
+/* Mobile scroll fix (2026-11-30): compact sticky header and scroll
+   offsets at phone widths. See hidden_files/build/mobile-scroll-fix.md */
+@media (max-width:900px){
+:root{--header-h:128px}
+html{scroll-behavior:auto}
+header{backdrop-filter:none;-webkit-backdrop-filter:none}
+.head{padding:8px 12px 2px;gap:8px}
+.brand{gap:8px;min-width:0}
+.brandmark{width:30px;height:30px;border-radius:8px}
+.brand h1{font-size:16px}
+.brand p{display:none}
+.status{gap:4px}
+.status .pill{font-size:10px;padding:2px 6px}
+.status .btn{min-height:30px;padding:4px 8px;font-size:12px}
+nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:0 12px 8px;gap:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.navbtn{flex:0 0 auto;min-height:34px;padding:6px 9px;font-size:13px}
+main{padding-top:12px}
+.app{padding:0 10px 40px}
+#view-map svg{touch-action:pan-y}
+}
+</style>
 <section id="view-read" class="view active"><div class="read-wrap" id="read-wrap">
 <div class="hero"><h2>Guided Read: The Whole Library, Beginning to End</h2><p>Every work in the corpus in one chronological reading path, in the order the story unfolds. Each work opens with a short guide: what it is, when it was written, and who counts it as scripture, in plain words. Nothing is left out and nothing is decided for you. Your place is saved on this device, so you can simply pick up where you left off.</p>
 <div class="toolbar"><select class="field" id="read-work" aria-label="Choose a work"></select><select class="field" id="read-chapter" aria-label="Choose a chapter"></select><span class="pill" id="read-progress"></span><button class="btn" id="read-compare-open">Read another text beside this</button></div>
@@ -3066,6 +3090,34 @@ render();setOnlineMode(false);syncHistory(true);requestAnimationFrame(()=>{const
         window.go(state.tab, (typeof UX_TARGETS !== 'undefined' ? UX_TARGETS[state.tab] : undefined), { skipHistory: true, behavior: 'auto' });
       }
     } catch (e) { if (window.console) console.error(e); }
+    // Mobile header height (mobile scroll fix, 2026-11-30): --header-h
+    // is a desktop constant (124px), but at phone widths the sticky
+    // header's real height is whatever its wrapped rows add up to, and
+    // every CSS scroll offset in the app (scroll-padding-top on html,
+    // scroll-margin-top on the views and reader blocks) is computed
+    // from that variable. At widths of 900px or less, keep the
+    // variable equal to the header the app actually rendered, so
+    // anchored landings stop the right distance from the top; above
+    // 900px remove the inline value so the stylesheet's desktop
+    // constant rules exactly as before. The header's own height does
+    // not depend on the variable, so this cannot feed back.
+    try {
+      var __syncHeaderH = function () {
+        try {
+          var hd = document.querySelector('header');
+          if (!hd) return;
+          if (window.innerWidth <= 900) {
+            document.documentElement.style.setProperty('--header-h', hd.offsetHeight + 'px');
+          } else {
+            document.documentElement.style.removeProperty('--header-h');
+          }
+        } catch (e) {}
+      };
+      window.__BTC_SYNC_HEADER_H = __syncHeaderH;
+      __syncHeaderH();
+      window.addEventListener('resize', __syncHeaderH);
+      window.addEventListener('orientationchange', __syncHeaderH);
+    } catch (e) {}
     return true;
   }).catch(function(err){
     if (window.console) console.error(err);
