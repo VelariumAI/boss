@@ -133,6 +133,51 @@ main{padding-top:12px}
 #view-map svg{touch-action:pan-y}
 }
 </style>
+
+<style>
+/* Mobile friendliness pass (2026-12-01): phone-width layout, tables,
+   tap targets, type, forms, map, and overlays. Desktop is unchanged:
+   every rule sits inside a narrow-width media block, after the scroll
+   fix block. See hidden_files/build/mobile-friendly-pass.md */
+@media (max-width:900px){
+main{font-size:15px}
+main .pad{padding:14px}
+main .hero{padding:14px}
+main .grid>*{min-width:0}
+.read-grid>*{min-width:0}
+main input,main select,main textarea{font-size:16px;max-width:100%}
+main .toolbar input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]){flex:1 1 170px;min-width:0}
+main .toolbar select{flex:1 1 150px;min-width:0}
+main .toolbar label{display:inline-flex;align-items:center;min-height:40px}
+main input[type="checkbox"],main input[type="radio"]{min-height:0}
+#view-ingest .field{width:100%}
+main .btn,main .linkbtn{min-height:40px}
+main summary{padding-top:9px;padding-bottom:9px}
+main .tiny{font-size:12px}
+main .pill{font-size:12px}
+main .tag{font-size:12px}
+main th{font-size:12px}
+main .era .num,main .era .date{font-size:12px}
+main .source-url{font-size:12px}
+main .kbd{overflow-wrap:anywhere}
+main .source-card{overflow-wrap:anywhere}
+main .tablewrap,main [style*="overflow-x:auto"]{box-shadow:inset -16px 0 14px -14px rgba(74,54,32,.45)}
+#view-map .hero{padding:12px}
+.modal{padding:10px}
+.modalbox{max-height:92vh}
+.modalhead button{min-height:40px}
+#boss-expand{padding:10px!important}
+#boss-expand>div:first-child b{font-size:15px}
+#boss-expand-view{height:calc(100% - 148px)!important}
+#boss-expand .btn{min-height:40px}
+}
+@media (max-width:700px){
+.ingest-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+#view-reader .grid{grid-template-columns:1fr!important}
+}
+</style>
 <section id="view-read" class="view active"><div class="read-wrap" id="read-wrap">
 <div class="hero"><h2>Guided Read: The Whole Library, Beginning to End</h2><p>Every work in the corpus in one chronological reading path, in the order the story unfolds. Each work opens with a short guide: what it is, when it was written, and who counts it as scripture, in plain words. Nothing is left out and nothing is decided for you. Your place is saved on this device, so you can simply pick up where you left off.</p>
 <div class="toolbar"><select class="field" id="read-work" aria-label="Choose a work"></select><select class="field" id="read-chapter" aria-label="Choose a chapter"></select><span class="pill" id="read-progress"></span><button class="btn" id="read-compare-open">Read another text beside this</button></div>
