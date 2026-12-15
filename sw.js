@@ -6,7 +6,7 @@
 // cache-first. The shell is cache-first with background
 // revalidation, so the library opens offline at once and an
 // updated shell is picked up for the next load.
-const CACHE = 'boss-9233514731c31894';
+const CACHE = 'boss-486928fb7ecf6cd1';
 const SHELL = ['./', './index.html'];
 self.addEventListener('install', function (e) {
   e.waitUntil(
