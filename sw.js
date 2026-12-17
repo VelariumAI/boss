@@ -6,7 +6,7 @@
 // cache-first. The shell is cache-first with background
 // revalidation, so the library opens offline at once and an
 // updated shell is picked up for the next load.
-const CACHE = 'boss-84fe7574c1a857fc';
+const CACHE = 'boss-ccbdf3860dc89ac7';
 const SHELL = ['./', './index.html'];
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -22,9 +22,31 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) {
+      var old = keys.filter(function (k) {
         return k.indexOf('boss-') === 0 && k !== CACHE;
-      }).map(function (k) { return caches.delete(k); }));
+      });
+      // QA (2026-12-16): payload files under data/ are content-hashed
+      // and immutable, and the student may have downloaded the whole
+      // library for offline use. Deleting the old cache outright
+      // threw that download away on every update. Migrate the data
+      // entries into the new cache first, then delete the old.
+      return caches.open(CACHE).then(function (dest) {
+        return Promise.all(old.map(function (k) {
+          return caches.open(k).then(function (src) {
+            return src.keys().then(function (reqs) {
+              return Promise.all(reqs.filter(function (r) {
+                return new URL(r.url).pathname.indexOf('/data/') >= 0;
+              }).map(function (r) {
+                return src.match(r).then(function (resp) {
+                  if (resp) return dest.put(r, resp);
+                }).catch(function () {});
+              }));
+            });
+          }).catch(function () {});
+        }));
+      }).then(function () {
+        return Promise.all(old.map(function (k) { return caches.delete(k); }));
+      });
     }).then(function () { return self.clients.claim(); })
   );
 });
