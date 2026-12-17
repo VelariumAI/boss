@@ -1,20 +1,53 @@
-# BOSS: Biblical Open Source Studies
+# Mysteria: A Christian and Gnostic School of the Mysteries
 
 **Version 1.0b (base release)**
 
-BOSS is a standalone, offline-first biblical textual corpus and chronological atlas in a single HTML file. No server, no build step, no network needed at runtime: open `index.html` in a browser, or use the GitHub Pages site for this repo.
+Mysteria is a standalone, offline-first school and library in a single HTML
+file, with its larger sections carried as content-hashed payload files beside
+it. No server and no network are needed once it is downloaded: open
+`index.html` in a browser, or use the GitHub Pages site for this repo. The
+repo keeps its original name, boss, as an internal codename; the school
+itself is Mysteria.
+
+At its center are Gnosticism, Hermeticism, Christian mysticism,
+Neoplatonism, and Kabbalah, and the currents closely aligned with them. The
+Jewish library is the root system and context, read in full as essential
+historical context rather than religious obligation. Together they reveal
+the foundational layers beneath surface-level Christianity, and the purpose
+of the school is to actually teach them: Christian, Biblical, occult,
+mysticism, and all related knowledge, as one connected body.
 
 ## What is inside
 
-- The full biblical canon and related literature, organized chronologically: Hebrew Bible, Deuterocanon/Apocrypha, Second Temple literature, Dead Sea Scrolls, New Testament, New Testament apocrypha, Nag Hammadi, Apostolic Fathers, and more.
-- Four date axes kept strictly separate for every work: event date, composition date, manuscript/witness date, and canon/reception date.
-- A canon matrix across traditions, a textual-witness catalogue, a Harmony Reader that places related texts side by side without silently merging them, a geographic map overlaying the modern world with biblical names, the Adams Synchronological Chart (1881, public domain), a streams timeline, and a library of 27 original charts generated from the corpus data.
-- Full texts with edition-level traceability: KJV with Apocrypha (80 books), the Hebrew Bible (WLC), the Greek New Testament (SBLGNT), the Septuagint (Rahlfs), 1 Enoch and Jubilees in English and Ge'ez, the Apostolic Fathers in English and Greek, Dead Sea Scrolls transcriptions, and a Nag Hammadi tractate catalogue.
+- 563 indexed works in 20,416 reading units, taught with 3,079 Master
+  notes, 220 side trails, 819 walked questions, and 476 Legend terms.
+- The whole array in one chronological road: Hebrew Bible,
+  Deuterocanon/Apocrypha, Second Temple literature, Dead Sea Scrolls, New
+  Testament and its apocrypha, Nag Hammadi, Apostolic Fathers, the fathers,
+  and the aligned currents, Orphic and Platonic witnesses, Hermetic and
+  alchemical works, Kabbalah, Manichaean and Mandaean texts, Sufi and
+  Ismaili works, and more, organized, labeled, and crosslinked.
+- Guided reading with the Master, who pauses at pivotal passages to explain
+  what is hard, and a plain Reading spine with its own saved place. Nothing
+  ever locks, and the whole library can be taken offline and kept.
+- Four date axes kept strictly separate for every work: event setting,
+  composition, surviving witness, and canon or reception. Classification is
+  not deletion.
+- A canon matrix across traditions, a textual-witness catalogue, harmony
+  reading that places related texts side by side without silently merging
+  them, a geographic map, a streams timeline, and a chart library generated
+  from the corpus data.
 
 ## Sources and rights
 
-Texts are drawn from public-domain editions and openly licensed sources only; every edition in the app records its source. The Adams chart is public domain. Rose Publishing's chart books are copyrighted and are not reproduced; the chart library here is original work generated from the corpus data.
+Texts are drawn from public-domain editions, openly licensed sources, and
+copies supplied by the owner for personal use; every edition in the app
+records its source and license. Renderings prepared for Mysteria are labeled
+as such, with their basis stated, never under a scholar's name. Copyrighted
+works that cannot lawfully be carried in full are cataloged with the
+limitation stated plainly in the Completeness view.
 
 ## Status
 
-v1.0b is the base release. Known open items: a full live-browser verification pass, Dead Sea Scrolls coverage at fragment scale, and verse-level English Jubilees (current English edition is chapter-level; the Ge'ez editions carry verse structure).
+v1.0b is the base release. Acquisition is closed with its carried
+limitations stated in the app; teaching expansion continues in rounds.
