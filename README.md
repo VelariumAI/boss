@@ -19,8 +19,10 @@ mysticism, and all related knowledge, as one connected body.
 
 ## What is inside
 
-- 563 indexed works in 20,416 reading units, taught with 3,079 Master
-  notes, 220 side trails, 819 walked questions, and 476 Legend terms.
+- 570 indexed works in 21,593 reading units, taught with 3,133 Master
+  notes, 226 side trails, 837 walked questions, and 488 Legend terms.
+  Theosophy stands as a full current of the school, with every other
+  flavor of occult mysticism named honestly in Completeness until held.
 - The whole array in one chronological road: Hebrew Bible,
   Deuterocanon/Apocrypha, Second Temple literature, Dead Sea Scrolls, New
   Testament and its apocrypha, Nag Hammadi, Apostolic Fathers, the fathers,
