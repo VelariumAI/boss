@@ -6,15 +6,19 @@
 // cache-first. The shell is cache-first with background
 // revalidation, so the library opens offline at once and an
 // updated shell is picked up for the next load.
-const CACHE = 'boss-89be9fb8c15ced0e';
+const CACHE = 'boss-4e4d78e8211ac878';
 const SHELL = ['./', './index.html'];
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
       return Promise.all(SHELL.map(function (u) {
+        // Tranche 4 QA O3: a failed shell fetch fails the install,
+        // so the old worker and its cached shell stay in place
+        // instead of activate deleting the only offline shell.
         return fetch(u).then(function (r) {
-          if (r.ok) return c.put(u, r);
-        }).catch(function () {});
+          if (!r.ok) throw new Error('shell fetch failed: ' + u);
+          return c.put(u, r);
+        });
       }));
     }).then(function () { return self.skipWaiting(); })
   );
@@ -45,7 +49,25 @@ self.addEventListener('activate', function (e) {
           }).catch(function () {});
         }));
       }).then(function () {
-        return Promise.all(old.map(function (k) { return caches.delete(k); }));
+        return caches.open(CACHE).then(function (dest) {
+          return dest.match('./index.html').then(function (have) {
+            if (have) return true;
+            // New cache lacks the shell: carry the old one over
+            // before any deletion, so offline open survives.
+            return Promise.all(old.map(function (k) {
+              return caches.open(k).then(function (src) {
+                return src.match('./index.html').then(function (resp) {
+                  if (resp) return dest.put('./index.html', resp);
+                });
+              }).catch(function () {});
+            })).then(function () {
+              return dest.match('./index.html').then(function (h) { return !!h; });
+            });
+          });
+        }).then(function (shellSafe) {
+          if (!shellSafe) return; // keep old caches; they hold the shell
+          return Promise.all(old.map(function (k) { return caches.delete(k); }));
+        });
       });
     }).then(function () { return self.clients.claim(); })
   );
@@ -60,10 +82,11 @@ self.addEventListener('fetch', function (e) {
       caches.open(CACHE).then(function (c) {
         return c.match(req, { ignoreSearch: true }).then(function (hit) {
           if (hit) return hit;
-          return fetch(req).then(function (resp) {
-            if (resp.ok) c.put(req, resp.clone());
-            return resp;
-          });
+          // Tranche 4 QA O1: do not cache here. This response is
+          // unverified; caching it poisoned the cache-first path
+          // with corrupt bytes the loader had refused. The page
+          // loader stores the copy only after SHA-256 passes.
+          return fetch(req);
         });
       })
     );
