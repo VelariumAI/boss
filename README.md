@@ -1,6 +1,6 @@
 # Mysteria: A Christian and Gnostic School of the Mysteries
 
-**Version 0.9.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
+**Version 0.10.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
 
 Mysteria is a standalone, offline-first school and library in a single HTML
 file, with its larger sections carried as content-hashed payload files beside
@@ -19,10 +19,11 @@ mysticism, and all related knowledge, as one connected body.
 
 ## What is inside
 
-- 570 indexed works in 21,593 reading units, taught with 3,133 Master
-  notes, 226 side trails, 837 walked questions, and 488 Legend terms.
+- 734 indexed works in 27,954 reading units, taught with 4,129 Master
+  notes, 341 side trails, 1,525 walked questions, and 500 Legend terms.
   Theosophy stands as a full current of the school, with every other
-  flavor of occult mysticism named honestly in Completeness until held.
+  flavor of occult mysticism held, streamed where lawful and cataloged
+  exact where not, wanted none.
 - The whole array in one chronological road: Hebrew Bible,
   Deuterocanon/Apocrypha, Second Temple literature, Dead Sea Scrolls, New
   Testament and its apocrypha, Nag Hammadi, Apostolic Fathers, the fathers,
