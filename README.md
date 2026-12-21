@@ -1,6 +1,6 @@
 # Mysteria: A Christian and Gnostic School of the Mysteries
 
-**Version 0.27.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
+**Version 0.28.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
 
 Mysteria is an offline-first school and library: one HTML shell with its
 larger sections carried as content-hashed payload files beside it. About
@@ -20,8 +20,12 @@ one connected body of knowledge the student can test at every step.
 
 ## What is inside
 
-- 873 indexed works in 42,553 reading units, taught with 5,567 Master
-  notes, 388 side trails, 1,732 walked questions, and 525 Legend terms.
+- 874 indexed works in 42,567 reading units, taught with 5,577 Master
+  notes, 390 side trails, 1,734 walked questions, and 527 Legend terms.
+  Virgil Fourth Eclogue whole, Latin 63 lines and Mackail 1889 prose
+  labeled plain, Era 7 beside Sibylline Oracles; Todd Library checked
+  first, no copy held; child unnamed, Christian receiving honored and
+  labeled. Favicons switch light and dark with system and manual theme.
   Todd Library first: always check his personal Library first for
   missing works; his supplied copies stream at his ruling. Book of
   Thoth main text 143 units through Appendix A, Appendix B and all
