@@ -1,6 +1,6 @@
 # Mysteria: A Christian and Gnostic School of the Mysteries
 
-**Version 0.22.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
+**Version 0.23.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
 
 Mysteria is an offline-first school and library: one HTML shell with its
 larger sections carried as content-hashed payload files beside it. About
@@ -22,6 +22,9 @@ one connected body of knowledge the student can test at every step.
 
 - 828 indexed works in 40,010 reading units, taught with 5,323 Master
   notes, 388 side trails, 1,672 walked questions, and 517 Legend terms.
+  Mariana voice pass: the Master teaches in present tense in this
+  house, no later separation, no historians hiding the belief, and
+  where he contests a teaching he names the contest his own.
   Crowley lawful stream: Book of the Law, Holy Books, and Magick in
   Theory and Practice stream whole; Book of Thoth catalog exact.
   Thelema current founded, 58 Currents in all, wanted works 16.
