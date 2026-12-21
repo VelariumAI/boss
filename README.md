@@ -1,6 +1,6 @@
 # Mysteria: A Christian and Gnostic School of the Mysteries
 
-**Version 0.17.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
+**Version 0.18.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
 
 Mysteria is a standalone, offline-first school and library in a single HTML
 file, with its larger sections carried as content-hashed payload files beside
@@ -19,8 +19,17 @@ mysticism, and all related knowledge, as one connected body.
 
 ## What is inside
 
-- 747 indexed works in 28,834 reading units, taught with 5,036 Master
-  notes, 388 side trails, 1,601 walked questions, and 503 Legend terms.
+- 783 indexed works in 30,737 reading units, taught with 5,100 Master
+  notes, 388 side trails, 1,617 walked questions, and 503 Legend terms.
+  Source sweep tranche 1 under the readable first ruling: Clementine
+  Vulgate whole in Latin with English rendering selection, Gothic
+  Wulfila whole as it survives with rendering selection, Muratorian,
+  Athanasius 39, and Eusebius canon lists, Origen both great works,
+  Life of Antony, Budge Paradise, Isaac of Nineveh, Ephrem and
+  Aphrahat selections, Chemical Wedding whole, Abramelin. Desert and
+  Syriac currents founded, 51 Currents in all. Wanted is honestly
+  nonzero: 5 wanted currents and 28 works wanted readable, each
+  naming its next lawful door. Wanted means not yet readable.
   The Armenian Apostolic tradition stands as the forty ninth Current:
   the Constantinople 1895 Grabar Old Testament streamed whole, the
   deuterocanon and whole New Testament in clean Unicode Grabar with
@@ -30,7 +39,7 @@ mysticism, and all related knowledge, as one connected body.
   Zohrab 1805 and the Venice uncanonical collections cataloged exact.
   Theosophy stands as a full current of the school, with every other
   flavor of occult mysticism held, streamed where lawful and cataloged
-  exact where not, wanted none.
+  exact where not.
 - The whole array in one chronological road: Hebrew Bible,
   Deuterocanon/Apocrypha, Second Temple literature, Dead Sea Scrolls, New
   Testament and its apocrypha, Nag Hammadi, Apostolic Fathers, the fathers,
