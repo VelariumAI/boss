@@ -1,6 +1,6 @@
 # Mysteria: A Christian and Gnostic School of the Mysteries
 
-**Version 0.23.1 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
+**Version 0.24.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
 
 Mysteria is an offline-first school and library: one HTML shell with its
 larger sections carried as content-hashed payload files beside it. About
@@ -20,8 +20,13 @@ one connected body of knowledge the student can test at every step.
 
 ## What is inside
 
-- 828 indexed works in 40,010 reading units, taught with 5,323 Master
-  notes, 388 side trails, 1,672 walked questions, and 517 Legend terms.
+- 850 indexed works in 41,788 reading units, taught with 5,431 Master
+  notes, 388 side trails, 1,699 walked questions, and 521 Legend terms.
+  Wanted readable tranche 4 streams Nyssa Life of Moses, Philokalia
+  part 1, Qushayri, Hikam, Shenoute remainder, Sahidic New Testament,
+  Georgian Bible whole, Marcion, Bartholomew, Gothic fragments,
+  Harklean selection, Cave, Bee, Philoxenus, Vulgate appendix.
+  Wanted readable 13 exact remainders.
   Mariana voice pass: the Master teaches in present tense in this
   house, no later separation, no historians hiding the belief, and
   where he contests a teaching he names the contest his own.
