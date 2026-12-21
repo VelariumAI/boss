@@ -1,6 +1,6 @@
 # Mysteria: A Christian and Gnostic School of the Mysteries
 
-**Version 0.16.1 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
+**Version 0.17.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
 
 Mysteria is a standalone, offline-first school and library in a single HTML
 file, with its larger sections carried as content-hashed payload files beside
@@ -19,12 +19,15 @@ mysticism, and all related knowledge, as one connected body.
 
 ## What is inside
 
-- 745 indexed works in 28,405 reading units, taught with 5,022 Master
-  notes, 388 side trails, 1,598 walked questions, and 503 Legend terms.
+- 747 indexed works in 28,834 reading units, taught with 5,036 Master
+  notes, 388 side trails, 1,601 walked questions, and 503 Legend terms.
   The Armenian Apostolic tradition stands as the forty ninth Current:
-  the Constantinople 1895 Grabar Old Testament streamed whole, an
-  authored canon guide, and a labeled English selection, with Zohrab
-  1805 and the Venice uncanonical collections cataloged exact.
+  the Constantinople 1895 Grabar Old Testament streamed whole, the
+  deuterocanon and whole New Testament in clean Unicode Grabar with
+  gaps and digitization license limitation stated exact, the Letter
+  of Jeremiah whole in labeled rendering with Oskan 1666 cataloged,
+  an authored canon guide, and a labeled English selection, with
+  Zohrab 1805 and the Venice uncanonical collections cataloged exact.
   Theosophy stands as a full current of the school, with every other
   flavor of occult mysticism held, streamed where lawful and cataloged
   exact where not, wanted none.
