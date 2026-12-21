@@ -1,21 +1,22 @@
 # Mysteria: A Christian and Gnostic School of the Mysteries
 
-**Version 0.20.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
+**Version 0.21.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
 
-Mysteria is a standalone, offline-first school and library in a single HTML
-file, with its larger sections carried as content-hashed payload files beside
-it. No server and no network are needed once it is downloaded: open
-`index.html` in a browser, or use the GitHub Pages site for this repo. The
+Mysteria is an offline-first school and library: one HTML shell with its
+larger sections carried as content-hashed payload files beside it. About
+seven in ten works download the first time they are opened, then stay on
+the device; the whole library can be downloaded in Completeness and then
+reads offline. Use the GitHub Pages site for this repo, or serve the
+folder locally; opening the shell alone cannot fetch its sections. The
 repo keeps its original name, boss, as an internal codename; the school
 itself is Mysteria.
 
 At its center are Gnosticism, Hermeticism, Christian mysticism,
 Neoplatonism, and Kabbalah, and the currents closely aligned with them. The
 Jewish library is the root system and context, read in full as essential
-historical context rather than religious obligation. Together they reveal
-the foundational layers beneath surface-level Christianity, and the purpose
-of the school is to actually teach them: Christian, Biblical, occult,
-mysticism, and all related knowledge, as one connected body.
+historical context rather than religious obligation. Together they show the currents that grew up inside, beside, and
+sometimes against the early church, in their own words, taught openly as
+one connected body of knowledge the student can test at every step.
 
 ## What is inside
 
