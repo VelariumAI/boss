@@ -1,6 +1,6 @@
 # Mysteria: A Christian and Gnostic School of the Mysteries
 
-**Version 0.26.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
+**Version 0.27.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
 
 Mysteria is an offline-first school and library: one HTML shell with its
 larger sections carried as content-hashed payload files beside it. About
@@ -20,8 +20,17 @@ one connected body of knowledge the student can test at every step.
 
 ## What is inside
 
-- 871 indexed works in 42,330 reading units, taught with 5,547 Master
-  notes, 388 side trails, 1,728 walked questions, and 523 Legend terms.
+- 873 indexed works in 42,553 reading units, taught with 5,567 Master
+  notes, 388 side trails, 1,732 walked questions, and 525 Legend terms.
+  Todd Library first: always check his personal Library first for
+  missing works; his supplied copies stream at his ruling. Book of
+  Thoth main text 143 units through Appendix A, Appendix B and all
+  31 Frieda Harris plates wanted remainder exact, no plates carried.
+  Witchcraft Today, Gardnerian Book of Shadows public contents, and
+  Liber Null stream from the same Library, limits named exact.
+  Wanted readable 12, the Thoth remainder tracked not hidden.
+  Brandmark header light and dark from Todd sheets, favicon 16 and
+  32, app icons 192 and 512, manifest, theme aware swap.
   Wanted readable tranche 6 widens whole English renderings: Philokalia
   2.229 percent, Qushayri 15.598 percent net, Harklean 352 of 7956 verses
   4.42 percent, Shenoute, Jacob, Dadisho, John widened exact remainders.
@@ -34,7 +43,8 @@ one connected body of knowledge the student can test at every step.
   house, no later separation, no historians hiding the belief, and
   where he contests a teaching he names the contest his own.
   Crowley lawful stream: Book of the Law, Holy Books, and Magick in
-  Theory and Practice stream whole; Book of Thoth catalog exact.
+  Theory and Practice stream whole; Book of Thoth main text streams
+  0.27.0 from Todd supplied copy, remainder named above.
   Thelema current founded, 58 Currents in all, wanted works 16.
   Source sweep tranche 3, center repair: Cappadocians and Cassian,
   Climacus, Maximus, Palamas, Philokalia Greek part 2, Sufi primary

@@ -1,0 +1,53 @@
+{
+ "name": "Mysteria: A Christian and Gnostic School of the Mysteries",
+ "short_name": "Mysteria",
+ "description": "A library and guided road through the biblical, Christian, occult, and mystical traditions, taught by the Master.",
+ "lang": "en",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f2ec",
+ "theme_color": "#6b2128",
+ "icons": [
+  {
+   "src": "assets/favicon-16.png",
+   "sizes": "16x16",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/favicon-32.png",
+   "sizes": "32x32",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "assets/icon-dark-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-dark-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
