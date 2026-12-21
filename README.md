@@ -1,6 +1,6 @@
 # Mysteria: A Christian and Gnostic School of the Mysteries
 
-**Version 0.18.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
+**Version 0.19.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
 
 Mysteria is a standalone, offline-first school and library in a single HTML
 file, with its larger sections carried as content-hashed payload files beside
@@ -19,8 +19,16 @@ mysticism, and all related knowledge, as one connected body.
 
 ## What is inside
 
-- 783 indexed works in 30,737 reading units, taught with 5,100 Master
-  notes, 388 side trails, 1,617 walked questions, and 503 Legend terms.
+- 796 indexed works in 39,137 reading units, taught with 5,168 Master
+  notes, 388 side trails, 1,634 walked questions, and 508 Legend terms.
+  Source sweep tranche 2, versions readable first: Peshitta Old
+  Testament in Syriac, Coptic Bohairic and Sahidic, Geez Bible 75
+  books, Arabic Smith and Van Dyck whole, Church Slavonic Elizabeth
+  Bible whole with GPL v3 digitisation notice traveling, Old
+  Georgian Matthew and Mark selection, Persian Old Version whole,
+  Saadia Tafsir whole, each with labeled English rendering
+  selection. Coptic, Georgian, and Slavonic currents founded, 54
+  Currents in all. Wanted currents 3, works wanted readable 21.
   Source sweep tranche 1 under the readable first ruling: Clementine
   Vulgate whole in Latin with English rendering selection, Gothic
   Wulfila whole as it survives with rendering selection, Muratorian,
