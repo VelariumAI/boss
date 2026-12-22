@@ -1,6 +1,6 @@
 # Mysteria: A Christian and Gnostic School of the Mysteries
 
-**Version 0.28.1 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
+**Version 0.29.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
 
 Mysteria is an offline-first school and library: one HTML shell with its
 larger sections carried as content-hashed payload files beside it. About
@@ -20,7 +20,7 @@ one connected body of knowledge the student can test at every step.
 
 ## What is inside
 
-- 874 indexed works in 42,567 reading units, taught with 5,577 Master
+- 884 indexed works in 42,646 reading units, taught with 5,625 Master
   notes, 390 side trails, 1,734 walked questions, and 527 Legend terms.
   Virgil Fourth Eclogue whole, Latin 63 lines and Mackail 1889 prose
   labeled plain, Era 7 beside Sibylline Oracles; Todd Library checked
