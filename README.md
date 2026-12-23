@@ -1,6 +1,6 @@
 # Mysteria: A Christian and Gnostic School of the Mysteries
 
-**Version 0.40.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
+**Version 0.41.0 (honest pre-1.0; criteria for 1.0 stand in the Completeness view)**
 
 Mysteria is an offline-first school and library: one HTML shell with its
 larger sections carried as content-hashed payload files beside it. About
@@ -20,13 +20,13 @@ one connected body of knowledge the student can test at every step.
 
 ## What is inside
 
-- 924 indexed works in 42,899 reading units, taught with 5,825 Master
-  notes, 390 side trails, 1,796 walked questions, and 528 Legend terms.
-  Wanted tranche 12: Philokalia Theoleptos item 13 whole, English 8.003
-  percent; Qushayri 52.977 percent; Shenoute Additamenta whole, crib
-  volume exhausted; Harklean 2028 of 7956 verses; Jacob, Dadisho,
-  John, Bohairic, Ge ez Tobit, and Bartholomew Sahidic pages 18-21
-  widened, remainders exact.
+- 980 indexed works in 43,247 reading units, taught with 6,487 Master
+  notes, 390 side trails, 2,056 walked questions, and 896 Legend terms.
+  Wanted tranche 19: Philokalia Niketas 11 whole, Qushayri Sorrow and
+  Generosity whole with Shaykhs opening, Shenoute 25 of 61, Harklean
+  Matthew and Acts close whole English, Jacob Memra 63 whole, Mingana
+  Simon whole, John Logos K whole, Bohairic Job arc and Ge ez Judith
+  closed, Lacau Chapter V opened, remainders exact.
   Virgil Fourth Eclogue whole, Latin 63 lines and Mackail 1889 prose
   labeled plain, Era 7 beside Sibylline Oracles; Todd Library checked
   first, no copy held; child unnamed, Christian receiving honored and
